@@ -1,0 +1,20 @@
+# Web framework
+fastapi>=0.115
+uvicorn[standard]>=0.30
+
+# LangChain (1.x) — orchestration for RAG + the tool-calling agent
+langchain>=1.0
+langchain-openai>=1.0
+langchain-chroma>=0.2
+langchain-huggingface>=0.3
+langchain-text-splitters>=1.0
+
+# Vector database (local, persisted to ./chroma_db)
+chromadb>=1.0
+
+# Local embeddings (no API key needed) — pulls in torch, so it's the
+# heaviest dependency here; CPU-only is fine for this project.
+sentence-transformers>=3.0
+
+# Read .env files into environment variables
+python-dotenv>=1.0

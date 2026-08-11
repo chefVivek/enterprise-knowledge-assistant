@@ -1,0 +1,21 @@
+# One-command run:  docker compose up --build
+#
+# By default the app talks to an Ollama server on YOUR HOST machine
+# (host.docker.internal:11434). Run `ollama pull qwen2.5:3b` on the host first.
+# To use OpenAI instead, put your key in .env and swap the base URL there.
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Values from .env override these defaults (env_file is read first,
+      # then `environment:` — so we set defaults here and secrets in .env).
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-ollama}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+    extra_hosts:
+      # Lets the container reach the host's Ollama on Linux;
+      # Docker Desktop (Mac/Windows) provides this alias automatically.
+      - "host.docker.internal:host-gateway"
